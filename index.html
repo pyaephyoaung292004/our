@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Web</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shadows+Into+Light&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="captcha-wrapper">
+    <div class="card">
+        <div class="header">
+            <p>Select All Image With</p>
+            <h2>Our</h2>
+        </div>
+
+        <div class="grid">
+            <div class="tile tile1" onclick="toggleSelect(this)"></div>
+            <div class="tile tile2" onclick="toggleSelect(this)"></div>
+            <div class="tile tile3" onclick="toggleSelect(this)"></div>
+            <div class="tile tile4" onclick="toggleSelect(this)"></div>
+            <div class="tile tile5" onclick="toggleSelect(this)"></div>
+            <div class="tile tile6" onclick="toggleSelect(this)"></div>
+            <div class="tile tile7" onclick="toggleSelect(this)"></div>
+            <div class="tile tile8" onclick="toggleSelect(this)"></div>
+            <div class="tile tile9" onclick="toggleSelect(this)"></div>
+        </div>
+        <button id="next-btn" onclick="handleNext()">Next</button>
+    </div>
+    </div>
+
+    <div id="message">
+        <h1>Certified cute, certified mine!</h1>
+        <p>I've got little something to tell you</p>
+    </div>
+    <div id="final-card" class="card-box" style="display:none;">
+    <h3>Just a Little Love Drop for You ʚ♡ɞ</h3>
+    <p>Thank you, Khaing Zar Kyi, for always being by my side and loving me just the way I
+am. Your presence brings me comfort, your words bring me peace, and your
+love brings me strength. You always know how to make me smile, even on my
+worst days. I'm so lucky to have someone as patient, caring, and genuine as
+you. Every little thing you do means so much to me, and I'm truly grateful for
+every moment, every laugh, and every memory we create together. Thank you
+for being you, and for choosing me every day.</p>
+        <div class="music-player">
+        <img src="Screenshot 2026-03-06 203710.png" width="100">
+        <div class="track-info">
+            <span class="track-name">Taylor Swift - Message In A Bottle</span>
+            <div class="time-info">01:43 / 03:41</div>
+        </div>
+
+        <audio id="myAudio">
+            <source src="Taylor_Swift_-_Message_In_A_Bottle__Taylor_s_Version___From_The_Vault___Lyric_Video_(128k).mp3" type="audio/mpeg">
+        </audio>
+
+        <div class="controls">
+            <button onclick="rewind()"><i class="fas fa-step-backward"></i></button>
+            <button id="play-pause" onclick="togglePlay()">
+                <span id="play-icon">▶</span>
+            </button>
+            <button onclick="forward()"><i class="fas fa-step-forward"></i></button>
+        </div>
+    </div>
+    </div>
+</div>
+    <script>
+// အရင်ရှိပြီးသား toggleSelect function ကတော့ အတိုင်းပါပဲ
+function toggleSelect(element) {
+    element.classList.toggle('selected');
+    const selectedTiles = document.querySelectorAll('.tile.selected');
+    const nextBtn = document.getElementById('next-btn');
+    nextBtn.style.display = selectedTiles.length > 0 ? 'block' : 'none';
+}
+
+function handleNext() {
+    const captchaWrapper = document.getElementById('captcha-wrapper');
+    const statusMsg = document.getElementById('message');
+    const finalCard = document.getElementById('final-card');
+
+    // ၁။ Captcha ကို ချက်ချင်းဖျောက်လိုက်မယ်
+    captchaWrapper.style.display = 'none';
+
+    // ၂။ အောင်မြင်ကြောင်း စာသားကို ဖော်လိုက်မယ်
+    statusMsg.style.display = 'block';
+
+    // ၃။ ၂ စက္ကန့် (2000 ms) ကြာရင် စာသားကိုဖျောက်ပြီး Final Card ကို ဖော်မယ်
+    setTimeout(function() {
+        statusMsg.style.display = 'none'; // စာသားကို ပြန်ဖျောက်
+        finalCard.style.display = 'block'; // Card Box ကို ဖော်
+        
+        // Card ပေါ်လာတဲ့အခါ လှလှပပဖြစ်အောင် Animation ထည့်နိုင်ပါတယ်
+        finalCard.style.animation = 'fadeIn 1s';
+    }, 2000); 
+}
+
+const audio = document.getElementById("myAudio");
+const playBtn = document.getElementById("play-icon");
+const albumArt = document.getElementById("album-art");
+
+function togglePlay() {
+    if (audio.paused) {
+        audio.play();
+        playBtn.innerText = "⏸"; // Pause icon ပြောင်းမယ်
+        albumArt.classList.add("playing"); // ပုံကို လည်နေအောင် လုပ်လို့ရတယ်
+    } else {
+        audio.pause();
+        playBtn.innerText = "▶"; // Play icon ပြန်ပြောင်းမယ်
+        albumArt.classList.remove("playing");
+    }
+}
+
+// သီချင်းပြီးသွားရင် Play icon ပြန်ပြောင်းဖို့
+audio.onended = function() {
+    playBtn.innerText = "▶";
+    albumArt.classList.remove("playing");
+};
+
+</script>
+</body>
+</html>

@@ -1,0 +1,146 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'crossorigin';
+}
+body{
+    background-image: url(Flowers.jfif);
+    display: flex;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    height: 105vh;
+    justify-content: center;
+    align-items: center;
+}
+.card{
+    width: 330px;
+    padding: 10px;
+    background: rgb(199, 169, 169);
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+.header{
+    background: linear-gradient(to bottom, #fff, #fbc2c2);
+    padding: 10px;
+    margin-bottom: 20px;
+    border-radius: 5px;
+}
+.grid{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    width: 300px;
+}
+.tile{
+    width: 100px;
+    background-image: url(IMG_20260306_192126.jpg);
+    background-size: 300% 300%;
+    cursor: pointer;
+    aspect-ratio: 3 / 4;
+    transition: filter 0.5s ease-in-out;
+}
+.tile1 { background-position: 0% 0%; }
+.tile2 { background-position: 50% 0%; }
+.tile3 { background-position: 100% 0%; }
+
+/* ဒုတိယတန်း (Middle Row) */
+.tile4 { background-position: 0% 50%; }
+.tile5 { background-position: 50% 50%; }
+.tile6 { background-position: 100% 50%; }
+
+/* တတိယတန်း (Bottom Row) */
+.tile7 { background-position: 0% 100%; }
+.tile8 { background-position: 50% 100%; }
+.tile9 { background-position: 100% 100%; }
+.tile.selected{
+    filter: grayscale(100%) brightness(50%); /* ခဲရောင်ရင့်ရင့်ပြောင်းတာ */
+    outline: 3px solid #fff;
+    outline-offset: -5px
+}
+#next-btn {
+    display: none; 
+    margin-top: 20px;
+    padding: 10px 25px;
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    cursor: pointer;
+    border-radius: 4px;
+    font-weight: bold;
+}
+#message{
+    display: none; /* အစပိုင်းမှာ ဖျောက်ထားမယ် */
+    text-align: center;
+    padding: 20px;
+    background-color: #e8f5e9;
+    color: #2e7d32;
+    border-radius: 8px;
+    font-weight: bold;
+    margin-top: 10px;
+}
+.card-box {
+    width: 700px;
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    text-align: center;
+    font-family: sans-serif;
+}
+.card-box h3{
+    margin-bottom: 15px;
+}
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+.music-player {
+    background: linear-gradient(to bottom, #ffffff, #fbc2c2);
+    padding: 20px;
+    border-radius: 15px;
+    margin-top: 20px;
+}
+.music-player img{
+    margin-bottom: 15px;
+}
+
+.album-art {
+    width: 120px;
+    height: 120px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    transition: transform 0.3s;
+}
+
+/* သီချင်းဖွင့်ထားရင် ပုံလေးကို အနည်းငယ် သိသာစေဖို့ */
+.album-art.playing {
+    transform: scale(1.05);
+}
+
+.controls button {
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+    color: #333;
+    margin: 0 15px;
+    transition: 0.2s;
+}
+
+.controls button:hover {
+    color: #ff6b6b;
+}
+
+#play-pause {
+    background: white;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+}
+.track-info{
+    margin-bottom: 15px;
+}
